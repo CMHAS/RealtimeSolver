@@ -1,15 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace WpfApp1.UserControls
 {
@@ -53,7 +44,7 @@ namespace WpfApp1.UserControls
                 Slider1.Value = myDouble;
                 BoxSliderChangedFunc();
             }
-            else if ((NumBox1.Text.Length != 0) /*|| !NumBox1.Text.EndsWith('.')*/)
+            else if (NumBox1.Text.Length != 0 /*|| !NumBox1.Text.EndsWith('.')*/)
             {
                 _ = MessageBox.Show(new String("Use numbers only."), new String("Not a number"));
                 NumBox1.Text = "";

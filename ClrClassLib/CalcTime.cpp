@@ -93,7 +93,7 @@ namespace CppNative {
 		return v0 > v1 ? (v1 - v0) / m_ret : (v1 - v0) / m_acc;
 	}
 
-	/* Calculate the crusie time
+	/* Calculate the cruise time
 	 * Return: A negative value will indicate no time to cruise. */
 	double CalcTime::calcTimeCru() const
 	{

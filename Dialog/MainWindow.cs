@@ -11,7 +11,10 @@ namespace WpfApp1
         // Make lines and update times
         private void MakeLines(double[][] arr)
         {
-            if (!(arr.Last()[0] > 0.0)) return;
+            if (!(arr.Last()[0] > 0.0))
+            {
+                return;
+            }
 
             double scaleW = myCanvas.ActualWidth / arr.Last()[0];
             double scaleH = myCanvas.ActualHeight / 100.0;          // Scaled using max velocity 100m/s
@@ -20,7 +23,7 @@ namespace WpfApp1
             myCanvas.Children.Clear();
             for (int i = 0; i < (arr.Length - 1); ++i)
             {
-                Line line = new Line
+                Line line = new()
                 {
                     X1 = arr[i][0] * scaleW,
                     Y1 = myCanvas.ActualHeight - arr[i][1] * scaleH,
@@ -31,9 +34,14 @@ namespace WpfApp1
                     StrokeThickness = 4
                 };
                 if (line.Y1 > line.Y2)
+                {
                     line.Stroke = Brushes.Green;
+                }
                 else if (line.Y1 < line.Y2)
+                {
                     line.Stroke = Brushes.Red;
+                }
+
                 myCanvas.Children.Add(line);
             }
         }
